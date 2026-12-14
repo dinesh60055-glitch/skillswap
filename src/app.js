@@ -112,20 +112,41 @@ const ICONS = {
 };
 
 const CATEGORY_META = {
-  Programming: { cls: 'cat-programming', icon: 'code', cover: './assets/covers/programming.svg', short: 'Code' },
-  Design: { cls: 'cat-design', icon: 'palette', cover: './assets/covers/design.svg', short: 'Design' },
-  Languages: { cls: 'cat-languages', icon: 'globe', cover: './assets/covers/languages.svg', short: 'Lang' },
-  Music: { cls: 'cat-music', icon: 'music', cover: './assets/covers/music.jpg', short: 'Music' },
-  Academics: { cls: 'cat-academics', icon: 'academics', cover: './assets/covers/academics.svg', short: 'Math' },
-  'Career & Writing': { cls: 'cat-career', icon: 'career', cover: './assets/covers/career.svg', short: 'Career' },
+  Programming: { cls: 'cat-programming', icon: 'code', cover: './assets/covers/react-hooks.jpg', short: 'Code' },
+  Design: { cls: 'cat-design', icon: 'palette', cover: './assets/covers/figma-design.jpg', short: 'Design' },
+  Languages: { cls: 'cat-languages', icon: 'globe', cover: './assets/covers/spanish-language.jpg', short: 'Lang' },
+  Music: { cls: 'cat-music', icon: 'music', cover: './assets/covers/acoustic-guitar.jpg', short: 'Music' },
+  Academics: { cls: 'cat-academics', icon: 'academics', cover: './assets/covers/calculus-math.jpg', short: 'Math' },
+  'Career & Writing': { cls: 'cat-career', icon: 'career', cover: './assets/covers/resume-career.jpg', short: 'Career' },
 };
+
+const OFFER_COVERS = {
+  'OFF-1': './assets/covers/react-hooks.jpg',
+  'OFF-2': './assets/covers/figma-design.jpg',
+  'OFF-3': './assets/covers/calculus-math.jpg',
+  'OFF-4': './assets/covers/spanish-language.jpg',
+  'OFF-5': './assets/covers/python-data.jpg',
+  'OFF-6': './assets/covers/acoustic-guitar.jpg',
+  'OFF-7': './assets/covers/git-workflow.jpg',
+  'OFF-8': './assets/covers/portfolio-critique.jpg',
+  'OFF-9': './assets/covers/resume-career.jpg',
+  'OFF-10': './assets/covers/css-grid.jpg',
+  'OFF-11': './assets/covers/essay-writing.jpg',
+  'OFF-12': './assets/covers/probability-bayes.jpg',
+  'OFF-13': './assets/covers/sql-database.jpg',
+  'OFF-14': './assets/covers/system-design.jpg',
+};
+
+function getOfferCover(offer) {
+  return OFFER_COVERS[offer.id] || getCategoryMeta(offer.category).cover;
+}
 
 function getCategoryMeta(category) {
   return (
     CATEGORY_META[category] || {
       cls: 'cat-programming',
       icon: 'academics',
-      cover: './assets/covers/programming.svg',
+      cover: './assets/covers/react-hooks.jpg',
       short: 'Skill',
     }
   );
@@ -271,11 +292,12 @@ function renderOfferCard(offer, now) {
   }
 
   const cat = getCategoryMeta(offer.category);
+  const coverUrl = getOfferCover(offer);
 
   return `
     <article class="card offer-card ${cat.cls}">
       <div class="offer-cover-wrap">
-        <img class="offer-cover-img" src="${escapeHtml(cat.cover)}" alt="${escapeHtml(offer.title)} cover" loading="lazy" />
+        <img class="offer-cover-img" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(offer.title)} cover" loading="lazy" />
         <div class="offer-cover-overlay"></div>
         <div class="offer-cover-badges">
           <div class="pill-row">
@@ -373,7 +395,7 @@ function renderMarketplace(root) {
         </div>
         <div class="swap-pair">
           <div class="swap-mini-card">
-            <img src="./assets/covers/programming.svg" alt="Learn Coding" />
+            <img src="./assets/covers/react-hooks.jpg" alt="Learn Coding" />
             <div class="swap-mini-overlay">
               <span class="swap-mini-tag" style="color:#93c5fd;">Learn</span>
               <span class="swap-mini-name">Coding &amp; Data</span>
@@ -381,7 +403,7 @@ function renderMarketplace(root) {
           </div>
           <div class="swap-arrow-badge" aria-hidden="true">⇄</div>
           <div class="swap-mini-card">
-            <img src="./assets/covers/design.svg" alt="Teach Design" />
+            <img src="./assets/covers/figma-design.jpg" alt="Teach Design" />
             <div class="swap-mini-overlay">
               <span class="swap-mini-tag" style="color:#f9a8d4;">Teach</span>
               <span class="swap-mini-name">Design &amp; Music</span>
@@ -435,7 +457,7 @@ function renderMarketplace(root) {
               return `
             <div class="rec-item ${cat.cls}" style="border-left:3px solid var(--cat-color);">
               <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                <img class="rec-thumb" src="${escapeHtml(cat.cover)}" alt="${escapeHtml(o.category)}" />
+                <img class="rec-thumb" src="${escapeHtml(getOfferCover(o))}" alt="${escapeHtml(o.category)}" />
                 <div style="min-width:0;">
                   <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(o.title)}</div>
                   <div style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;">
