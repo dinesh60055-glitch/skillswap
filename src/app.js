@@ -112,16 +112,23 @@ const ICONS = {
 };
 
 const CATEGORY_META = {
-  Programming: { cls: 'cat-programming', icon: 'code' },
-  Design: { cls: 'cat-design', icon: 'palette' },
-  Languages: { cls: 'cat-languages', icon: 'globe' },
-  Music: { cls: 'cat-music', icon: 'music' },
-  Academics: { cls: 'cat-academics', icon: 'academics' },
-  'Career & Writing': { cls: 'cat-career', icon: 'career' },
+  Programming: { cls: 'cat-programming', icon: 'code', cover: './assets/covers/programming.svg', short: 'Code' },
+  Design: { cls: 'cat-design', icon: 'palette', cover: './assets/covers/design.svg', short: 'Design' },
+  Languages: { cls: 'cat-languages', icon: 'globe', cover: './assets/covers/languages.svg', short: 'Lang' },
+  Music: { cls: 'cat-music', icon: 'music', cover: './assets/covers/music.jpg', short: 'Music' },
+  Academics: { cls: 'cat-academics', icon: 'academics', cover: './assets/covers/academics.svg', short: 'Math' },
+  'Career & Writing': { cls: 'cat-career', icon: 'career', cover: './assets/covers/career.svg', short: 'Career' },
 };
 
 function getCategoryMeta(category) {
-  return CATEGORY_META[category] || { cls: 'cat-programming', icon: 'academics' };
+  return (
+    CATEGORY_META[category] || {
+      cls: 'cat-programming',
+      icon: 'academics',
+      cover: './assets/covers/programming.svg',
+      short: 'Skill',
+    }
+  );
 }
 
 function getLevelPillClass(level) {
@@ -234,9 +241,14 @@ function renderHeader() {
   document.getElementById('badge-sessions').textContent = `${activeLearnerCount}/${MAX_ACTIVE_BOOKINGS}`;
   document.getElementById('badge-mentor').textContent = String(mentorBookedCount);
 
-  document.querySelectorAll('.nav-tab').forEach((btn) => {
+  document.querySelectorAll('.nav-tab, .rail-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.tab === activeTab);
   });
+
+  const railSessionsDot = document.getElementById('rail-badge-sessions');
+  if (railSessionsDot) railSessionsDot.classList.toggle('hidden', activeLearnerCount === 0);
+  const railMentorDot = document.getElementById('rail-badge-mentor');
+  if (railMentorDot) railMentorDot.classList.toggle('hidden', mentorBookedCount === 0);
 
   // Update open slots badge helper
   void now;
@@ -262,13 +274,17 @@ function renderOfferCard(offer, now) {
 
   return `
     <article class="card offer-card ${cat.cls}">
-      <div class="offer-top">
-        <div class="pill-row">
-          <span class="pill pill-cat">${uiIcon(cat.icon)} ${escapeHtml(offer.category)}</span>
-          <span class="pill ${getLevelPillClass(offer.level)}">${escapeHtml(offer.level)}</span>
-          ${isFull ? '<span class="pill pill-danger">Fully Booked</span>' : ''}
+      <div class="offer-cover-wrap">
+        <img class="offer-cover-img" src="${escapeHtml(cat.cover)}" alt="${escapeHtml(offer.title)} cover" loading="lazy" />
+        <div class="offer-cover-overlay"></div>
+        <div class="offer-cover-badges">
+          <div class="pill-row">
+            <span class="pill pill-cat">${uiIcon(cat.icon)} ${escapeHtml(offer.category)}</span>
+            <span class="pill ${getLevelPillClass(offer.level)}" style="background:rgba(255,255,255,0.9);">${escapeHtml(offer.level)}</span>
+            ${isFull ? '<span class="pill pill-danger" style="background:rgba(254,242,242,0.95);">Fully Booked</span>' : ''}
+          </div>
+          <span class="cost-badge">${uiIcon('coin')} ${offer.creditCost} credit${offer.creditCost === 1 ? '' : 's'}</span>
         </div>
-        <span class="cost-badge">${uiIcon('coin')} ${offer.creditCost} credit${offer.creditCost === 1 ? '' : 's'}</span>
       </div>
       <h3 class="offer-title">${escapeHtml(offer.title)}</h3>
       <p class="offer-desc">${escapeHtml(offer.description || '')}</p>
@@ -290,6 +306,122 @@ function renderMarketplace(root) {
   const now = Date.now();
   const filtered = filterAndSortOffers(state, filters, now);
   const recommended = getRecommendedOffers(state, prefs.currentMemberId, now);
+  const balance = getMemberBalance(state, prefs.currentMemberId);
+  const activeLearnerCount = state.bookings.filter(
+    (b) => b.learnerId === prefs.currentMemberId && b.status === 'Booked'
+  ).length;
+  const totalOpenSlots = state.offers.reduce((sum, o) => sum + getOpenSlots(o, now).length, 0);
+
+  const categoryPulse = CATEGORIES.map((catName) => {
+    const meta = getCategoryMeta(catName);
+    const catOffers = state.offers.filter((o) => o.category === catName);
+    const openCount = catOffers.reduce((s, o) => s + getOpenSlots(o, now).length, 0);
+    const pct = Math.min(92, Math.max(22, openCount * 11));
+    const dots = Math.min(8, Math.max(1, openCount));
+    return { catName, meta, openCount, pct, dots };
+  });
+
+  const overviewHtml = `
+    <div class="section-header" style="margin-bottom:12px;">
+      <div>
+        <h2 class="section-title" style="font-size:1.7rem;">Overview &amp; Skill Marketplace</h2>
+        <p class="section-subtitle">Teach one hour, learn one hour — every time credit accounted for.</p>
+      </div>
+      <span class="pill pill-primary">Showing ${filtered.length} of ${state.offers.length} offers</span>
+    </div>
+
+    <div class="quick-pills-row" aria-label="Quick Category Filters">
+      <button type="button" class="quick-pill-btn ${filters.category === 'All' ? 'active' : ''}" data-quick-cat="All">All Skills</button>
+      ${CATEGORIES.map((c) => {
+        const meta = getCategoryMeta(c);
+        return `<button type="button" class="quick-pill-btn ${filters.category === c ? 'active' : ''}" data-quick-cat="${escapeHtml(c)}">
+          ${uiIcon(meta.icon)} ${escapeHtml(c)}
+        </button>`;
+      }).join('')}
+    </div>
+
+    <section class="overview-bento" aria-label="Platform Overview">
+      <div class="bento-hero">
+        <div class="bento-hero-top">
+          <span style="font-weight:700;">Time-Credit Balance</span>
+          <span class="bento-tag">Active: ${activeLearnerCount}/${MAX_ACTIVE_BOOKINGS}</span>
+        </div>
+        <div>
+          <div class="bento-big-num">${balance} <span style="font-size:1.1rem;font-weight:600;opacity:0.85;">credits</span></div>
+          <div style="font-size:0.78rem;opacity:0.82;margin-top:4px;">10 starting credits · Ledger verified</div>
+        </div>
+        <div class="slider-bars" aria-hidden="true">
+          ${categoryPulse
+            .map(
+              (cp) => `
+            <div class="slider-col">
+              <div class="slider-track">
+                <div class="slider-fill" style="height:${cp.pct}%;"></div>
+              </div>
+              <span class="slider-lbl">${escapeHtml(cp.meta.short)}</span>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+
+      <div class="bento-swap">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:0.95rem;">Swap Skills · Unlock Potential</strong>
+          <span class="pill pill-primary">30 / 60 min</span>
+        </div>
+        <div class="swap-pair">
+          <div class="swap-mini-card">
+            <img src="./assets/covers/programming.svg" alt="Learn Coding" />
+            <div class="swap-mini-overlay">
+              <span class="swap-mini-tag" style="color:#93c5fd;">Learn</span>
+              <span class="swap-mini-name">Coding &amp; Data</span>
+            </div>
+          </div>
+          <div class="swap-arrow-badge" aria-hidden="true">⇄</div>
+          <div class="swap-mini-card">
+            <img src="./assets/covers/design.svg" alt="Teach Design" />
+            <div class="swap-mini-overlay">
+              <span class="swap-mini-tag" style="color:#f9a8d4;">Teach</span>
+              <span class="swap-mini-name">Design &amp; Music</span>
+            </div>
+          </div>
+        </div>
+        <div class="how-steps">
+          <div class="how-step"><strong>1. Pick Member</strong>Test learner &amp; mentor</div>
+          <div class="how-step"><strong>2. Book Slot</strong>Instant credit lock</div>
+          <div class="how-step"><strong>3. Teach &amp; Earn</strong>Complete to credit</div>
+        </div>
+      </div>
+
+      <div class="bento-dark">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.86rem;color:#94a3b8;font-weight:600;">Open Time Slots</span>
+          <span class="live-pill">Live</span>
+        </div>
+        <div>
+          <div class="bento-big-num">${totalOpenSlots}</div>
+          <div style="font-size:0.78rem;color:#94a3b8;margin-top:3px;">Across ${state.offers.length} peer offers</div>
+        </div>
+        <div class="pulse-list">
+          ${categoryPulse
+            .map(
+              (cp) => `
+            <button type="button" class="pulse-row" data-quick-cat="${escapeHtml(cp.catName)}">
+              <span>${escapeHtml(cp.catName)}</span>
+              <span class="pulse-dots" aria-hidden="true">
+                ${Array.from({ length: cp.dots }, () => '<span class="pulse-dot"></span>').join('')}
+              </span>
+              <span style="font-weight:700;color:#ffffff;">${cp.openCount}</span>
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+  `;
 
   const recHtml =
     recommended.length > 0
@@ -302,12 +434,14 @@ function renderMarketplace(root) {
               const cat = getCategoryMeta(o.category);
               return `
             <div class="rec-item ${cat.cls}" style="border-left:3px solid var(--cat-color);">
-              <div>
-                <div style="font-weight:700;font-size:0.88rem;">${escapeHtml(o.title)}</div>
-                <div style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;">
-                  <span class="pill pill-cat">${uiIcon(cat.icon)} ${escapeHtml(o.category)}</span>
-                  <span>${o.creditCost} cr</span>
-                  ${userChip(o.mentorName, false)}
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <img class="rec-thumb" src="${escapeHtml(cat.cover)}" alt="${escapeHtml(o.category)}" />
+                <div style="min-width:0;">
+                  <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(o.title)}</div>
+                  <div style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;">
+                    <span>${o.creditCost} cr</span>
+                    ${userChip(o.mentorName, false)}
+                  </div>
                 </div>
               </div>
               <button type="button" class="btn btn-primary btn-sm book-offer-btn" data-offer-id="${escapeHtml(o.id)}">Book</button>
@@ -321,14 +455,7 @@ function renderMarketplace(root) {
       : '';
 
   root.innerHTML = `
-    <div class="section-header">
-      <div>
-        <h2 class="section-title">Skill Marketplace</h2>
-        <p class="section-subtitle">Browse peer-led 30 and 60 minute sessions. Every slot takes one learner only.</p>
-      </div>
-      <span class="pill pill-primary">Showing ${filtered.length} of ${state.offers.length} offers</span>
-    </div>
-
+    ${overviewHtml}
     ${recHtml}
 
     <div class="filters-bar">
@@ -408,6 +535,13 @@ function renderMarketplace(root) {
 
   root.querySelectorAll('.book-offer-btn').forEach((btn) => {
     btn.addEventListener('click', () => openBookingModal(btn.dataset.offerId));
+  });
+
+  root.querySelectorAll('[data-quick-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filters.category = btn.dataset.quickCat;
+      renderMarketplace(root);
+    });
   });
 }
 
@@ -1331,7 +1465,7 @@ document.getElementById('reset-demo-btn').addEventListener('click', async () => 
   showToast('success', 'Demo data has been reset to starting state.');
 });
 
-document.querySelectorAll('.nav-tab').forEach((btn) => {
+document.querySelectorAll('.nav-tab, .rail-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     activeTab = btn.dataset.tab;
     renderApp(true);
