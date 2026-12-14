@@ -366,7 +366,7 @@ function renderMarketplace(root) {
           <div class="swap-mini-card">
             <img src="./assets/covers/react-hooks.jpg" alt="Learn Coding" />
             <div class="swap-mini-overlay">
-              <span class="swap-mini-tag" style="color:#93c5fd;">Learn</span>
+              <span class="swap-mini-tag" style="color:#d4ff00;">Learn</span>
               <span class="swap-mini-name">React &amp; Python</span>
             </div>
           </div>
