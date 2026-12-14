@@ -93,22 +93,51 @@ function launchConfetti(anchorEl) {
 }
 
 const ICONS = {
-  user: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-  clock: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-  calendar: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
-  star: '<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  user: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity="0.22"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg>',
+  clock: '<svg class="ui-icon" style="color:#0284c7;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.14"/><polyline points="12 6 12 12 16 14"/></svg>',
+  calendar: '<svg class="ui-icon" style="color:#10b981;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3" fill="currentColor" fill-opacity="0.14"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  star: '<svg class="ui-icon" style="color:#f59e0b;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  coin: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.22"/><path d="M14.5 9.5a3 3 0 0 0-5 2c0 2 5 1 5 3a3 3 0 0 1-5 1.5M12 7v10"/></svg>',
   download: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
-  wallet: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
-  trophy: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
-  book: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+  wallet: '<svg class="ui-icon" style="color:#4f46e5;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" fill="currentColor" fill-opacity="0.14"/></svg>',
+  trophy: '<svg class="ui-icon" style="color:#f59e0b;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="currentColor" fill-opacity="0.22"/></svg>',
+  medal: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6" fill="currentColor" fill-opacity="0.24"/><path d="M9 3h6l-1.5 5h-3L9 3z"/></svg>',
+  code: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  palette: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.26-.29-.44-.69-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h1.99c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2Z" fill="currentColor" fill-opacity="0.16"/></svg>',
+  globe: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.14"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  music: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor" fill-opacity="0.25"/><circle cx="18" cy="16" r="3" fill="currentColor" fill-opacity="0.25"/></svg>',
+  academics: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" fill="currentColor" fill-opacity="0.14"/></svg>',
+  career: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" fill="currentColor" fill-opacity="0.15"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  sparkle: '<svg class="ui-icon" style="color:#ec4899;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>',
 };
+
+const CATEGORY_META = {
+  Programming: { cls: 'cat-programming', icon: 'code' },
+  Design: { cls: 'cat-design', icon: 'palette' },
+  Languages: { cls: 'cat-languages', icon: 'globe' },
+  Music: { cls: 'cat-music', icon: 'music' },
+  Academics: { cls: 'cat-academics', icon: 'academics' },
+  'Career & Writing': { cls: 'cat-career', icon: 'career' },
+};
+
+function getCategoryMeta(category) {
+  return CATEGORY_META[category] || { cls: 'cat-programming', icon: 'academics' };
+}
+
+function getLevelPillClass(level) {
+  if (level === 'Beginner') return 'pill-beginner';
+  if (level === 'Intermediate') return 'pill-intermediate';
+  return 'pill-advanced';
+}
 
 function uiIcon(name) {
   return ICONS[name] || '';
 }
 
 function userChip(name, strong = true) {
-  return `<span class="user-chip"><span class="user-chip-icon">${ICONS.user}</span>${
+  const member = state.members.find((m) => m.name === name);
+  const bg = member?.avatarColor || '#4f46e5';
+  return `<span class="user-chip"><span class="user-chip-icon" style="background:${bg};color:#ffffff;">${ICONS.user}</span>${
     strong ? `<strong>${escapeHtml(name)}</strong>` : escapeHtml(name)
   }</span>`;
 }
@@ -229,15 +258,17 @@ function renderOfferCard(offer, now) {
     actionHtml = `<button type="button" class="btn btn-primary btn-sm book-offer-btn" data-offer-id="${escapeHtml(offer.id)}">Book Session</button>`;
   }
 
+  const cat = getCategoryMeta(offer.category);
+
   return `
-    <article class="card offer-card">
+    <article class="card offer-card ${cat.cls}">
       <div class="offer-top">
         <div class="pill-row">
-          <span class="pill pill-primary">${escapeHtml(offer.category)}</span>
-          <span class="pill">${escapeHtml(offer.level)}</span>
+          <span class="pill pill-cat">${uiIcon(cat.icon)} ${escapeHtml(offer.category)}</span>
+          <span class="pill ${getLevelPillClass(offer.level)}">${escapeHtml(offer.level)}</span>
           ${isFull ? '<span class="pill pill-danger">Fully Booked</span>' : ''}
         </div>
-        <span class="cost-badge">${offer.creditCost} credit${offer.creditCost === 1 ? '' : 's'}</span>
+        <span class="cost-badge">${uiIcon('coin')} ${offer.creditCost} credit${offer.creditCost === 1 ? '' : 's'}</span>
       </div>
       <h3 class="offer-title">${escapeHtml(offer.title)}</h3>
       <p class="offer-desc">${escapeHtml(offer.description || '')}</p>
@@ -264,23 +295,25 @@ function renderMarketplace(root) {
     recommended.length > 0
       ? `
       <section class="rec-strip" aria-label="Recommended for you">
-        <h3 class="rec-title">✨ Recommended for You</h3>
+        <h3 class="rec-title">${uiIcon('sparkle')} Recommended for You</h3>
         <div class="rec-grid">
           ${recommended
-            .map(
-              (o) => `
-            <div class="rec-item">
+            .map((o) => {
+              const cat = getCategoryMeta(o.category);
+              return `
+            <div class="rec-item ${cat.cls}" style="border-left:3px solid var(--cat-color);">
               <div>
                 <div style="font-weight:700;font-size:0.88rem;">${escapeHtml(o.title)}</div>
-                <div style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
-                  <span>${escapeHtml(o.category)} · ${o.creditCost} cr</span>
+                <div style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;">
+                  <span class="pill pill-cat">${uiIcon(cat.icon)} ${escapeHtml(o.category)}</span>
+                  <span>${o.creditCost} cr</span>
                   ${userChip(o.mentorName, false)}
                 </div>
               </div>
               <button type="button" class="btn btn-primary btn-sm book-offer-btn" data-offer-id="${escapeHtml(o.id)}">Book</button>
             </div>
-          `
-            )
+          `;
+            })
             .join('')}
         </div>
       </section>
@@ -523,13 +556,6 @@ function openBookingModal(offerId) {
 function renderWallet(root) {
   const member = getMemberById(state, prefs.currentMemberId);
   const ledger = getMemberLedger(state, prefs.currentMemberId);
-  const activeMember = getMemberById(state, prefs.currentMemberId);
-  const avatarEl = document.getElementById('member-avatar');
-  if (avatarEl && activeMember) {
-    avatarEl.style.background = activeMember.avatarColor || 'var(--primary)';
-    avatarEl.title = activeMember.name;
-  }
-
   const balance = getMemberBalance(state, prefs.currentMemberId);
   const ledgerSum = ledger.reduce((s, e) => s + e.amount, 0);
   const totalSpent = ledger
@@ -554,19 +580,19 @@ function renderWallet(root) {
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card">
+      <div class="stat-card stat-card-indigo">
         <div class="stat-label">Current Balance</div>
         <div class="stat-value" style="color:var(--primary);">${balance} credits</div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card stat-card-sky">
         <div class="stat-label">Starting Credits</div>
-        <div class="stat-value">${STARTING_CREDITS}</div>
+        <div class="stat-value" style="color:#0284c7;">${STARTING_CREDITS}</div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card stat-card-amber">
         <div class="stat-label">Spent / Refunded</div>
         <div class="stat-value">-${totalSpent} / +${totalRefunded}</div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card stat-card-emerald">
         <div class="stat-label">Earned Teaching</div>
         <div class="stat-value" style="color:var(--success);">+${totalEarned}</div>
       </div>
@@ -1219,7 +1245,11 @@ function renderLeaderboard(root) {
             .map(
               (r, idx) => `
             <tr>
-              <td><strong>#${idx + 1}</strong></td>
+              <td>${
+                idx < 3
+                  ? `<span class="rank-medal rank-${idx + 1}">${uiIcon('medal')} #${idx + 1}</span>`
+                  : `<strong>#${idx + 1}</strong>`
+              }</td>
               <td>${userChip(r.name)} ${r.memberId === prefs.currentMemberId ? '<span class="pill pill-primary">You</span>' : ''}</td>
               <td>${escapeHtml(r.major)}</td>
               <td><span class="pill pill-success">${r.completedCount}</span></td>
