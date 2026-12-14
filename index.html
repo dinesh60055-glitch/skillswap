@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Peer Skill Exchange &amp; Time-Credit Platform</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">⇄</div>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">SkillSwap</h1>
+              <span class="roll-badge" id="roll-badge" title="Student Roll Number">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg>
+                Roll No: <strong id="roll-number-text">2601040080</strong>
+              </span>
+            </div>
+            <p class="brand-subtitle">Peer Skill Exchange &amp; Time-Credit Platform · Teach 1h, Learn 1h</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="member-switcher-wrap">
+            <label for="member-select" class="sr-only">Active Demo Member</label>
+            <span id="member-avatar" class="user-avatar" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <select id="member-select" class="select-input"></select>
+          </div>
+
+          <button type="button" id="wallet-pill" class="wallet-pill" title="View Credit Wallet">
+            <span class="wallet-pill-dot"></span>
+            <span id="header-balance">10 credits</span>
+          </button>
+
+          <button type="button" id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle dark mode" title="Toggle Dark Mode">
+            🌙
+          </button>
+
+          <button type="button" id="reset-demo-btn" class="btn btn-outline btn-sm" title="Restore starting demo data">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Reset Demo
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="Main Navigation">
+        <div class="container nav-tabs" id="nav-tabs">
+          <button type="button" class="nav-tab active" data-tab="marketplace">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-4h16l1 4"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 20v-6h6v6"/></svg>
+            Marketplace <span class="tab-badge" id="badge-marketplace">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="wallet">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            Credit Wallet <span class="tab-badge" id="badge-wallet">10 cr</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="sessions">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            My Sessions <span class="tab-badge" id="badge-sessions">0/3</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="mentor">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            Mentor Desk <span class="tab-badge" id="badge-mentor">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="leaderboard">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            Leaderboard
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container main-content">
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+      <div id="view-root"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span id="storage-mode-label">SkillSwap — Every credit accounted for. Data persists locally in your browser.</span>
+        <span>2-hour cancellation rule · Max 3 active bookings · 10 starting credits</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="booking-modal-title">Book Session</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-booking-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div id="booking-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Rating Modal -->
+  <div id="rating-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rating-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="rating-modal-title">Rate Completed Session</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-rating-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div id="rating-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
