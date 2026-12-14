@@ -68,6 +68,7 @@ export async function postActionToBackend(endpoint, payload) {
 }
 
 export function loadPrefs() {
+  const validPalettes = new Set(['ocean', 'teal', 'rose', 'forest', 'indigo']);
   try {
     const raw = localStorage.getItem(PREFS_KEY);
     if (!raw) {
@@ -75,6 +76,7 @@ export function loadPrefs() {
         currentMemberId: 'MEM-1',
         rollNumber: DEFAULT_ROLL_NUMBER,
         theme: 'dark',
+        palette: 'ocean',
       };
     }
     const parsed = JSON.parse(raw);
@@ -82,12 +84,14 @@ export function loadPrefs() {
       currentMemberId: parsed.currentMemberId || 'MEM-1',
       rollNumber: DEFAULT_ROLL_NUMBER,
       theme: parsed.theme === 'light' ? 'light' : 'dark',
+      palette: validPalettes.has(parsed.palette) ? parsed.palette : 'ocean',
     };
   } catch {
     return {
       currentMemberId: 'MEM-1',
       rollNumber: DEFAULT_ROLL_NUMBER,
       theme: 'dark',
+      palette: 'ocean',
     };
   }
 }

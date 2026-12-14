@@ -222,8 +222,12 @@ function showToast(type, message) {
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', prefs.theme);
+  document.documentElement.setAttribute('data-palette', prefs.palette || 'ocean');
   const btn = document.getElementById('theme-toggle');
   if (btn) btn.textContent = prefs.theme === 'dark' ? '☀️' : '🌙';
+  document.querySelectorAll('.swatch-btn').forEach((sw) => {
+    sw.classList.toggle('active', sw.dataset.palette === (prefs.palette || 'ocean'));
+  });
 }
 
 function renderHeader() {
@@ -1589,6 +1593,14 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
   prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
   savePrefs(prefs);
   applyTheme();
+});
+
+document.querySelectorAll('.swatch-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    prefs.palette = btn.dataset.palette;
+    savePrefs(prefs);
+    applyTheme();
+  });
 });
 
 document.getElementById('reset-demo-btn').addEventListener('click', async () => {
