@@ -275,7 +275,7 @@ function renderHeader() {
   void now;
 }
 
-function renderOfferCard(offer, now) {
+function renderOfferCard(offer, now, idx = 0) {
   const openSlots = getOpenSlots(offer, now);
   const isOwn = offer.mentorId === prefs.currentMemberId;
   const isFull = openSlots.length === 0;
@@ -293,6 +293,7 @@ function renderOfferCard(offer, now) {
 
   const cat = getCategoryMeta(offer.category);
   const coverUrl = getOfferCover(offer);
+  const numTag = `#${String(idx + 1).padStart(2, '0')}`;
 
   return `
     <article class="card offer-card ${cat.cls}">
@@ -302,11 +303,12 @@ function renderOfferCard(offer, now) {
         <div class="offer-cover-badges">
           <div class="pill-row">
             <span class="pill pill-cat">${uiIcon(cat.icon)} ${escapeHtml(offer.category)}</span>
-            <span class="pill ${getLevelPillClass(offer.level)}" style="background:rgba(255,255,255,0.9);">${escapeHtml(offer.level)}</span>
-            ${isFull ? '<span class="pill pill-danger" style="background:rgba(254,242,242,0.95);">Fully Booked</span>' : ''}
+            <span class="pill ${getLevelPillClass(offer.level)}">${escapeHtml(offer.level)}</span>
+            ${isFull ? '<span class="pill pill-danger" style="background:rgba(254,242,242,0.95);color:#b91c1c;">Fully Booked</span>' : ''}
           </div>
           <span class="cost-badge">${uiIcon('coin')} ${offer.creditCost} credit${offer.creditCost === 1 ? '' : 's'}</span>
         </div>
+        <span class="offer-index-tag">${numTag}</span>
       </div>
       <h3 class="offer-title">${escapeHtml(offer.title)}</h3>
       <p class="offer-desc">${escapeHtml(offer.description || '')}</p>
@@ -343,10 +345,68 @@ function renderMarketplace(root) {
     return { catName, meta, openCount, pct, dots };
   });
 
+  const heroBannerHtml = `
+    <section class="dribbble-hero" aria-label="SkillSwap Hero">
+      <div>
+        <div class="hero-eyebrow">${uiIcon('sparkle')} Peer Skill Exchange · Zero Money</div>
+        <h2 class="hero-headline">
+          Learn real skills &amp; pay with <span class="highlight">Time Credits</span>
+        </h2>
+        <p class="hero-copy">
+          Teach what you know for an hour, earn time credits, and book 1-on-1 peer sessions in coding, design, languages, music, and math.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" id="hero-explore-btn" class="btn btn-lime">Explore ${state.offers.length} Skills →</button>
+          <button type="button" id="hero-mentor-btn" class="btn btn-outline">Open Mentor Desk</button>
+        </div>
+      </div>
+      <div class="hero-visual-panel">
+        <div class="hero-stamp" aria-hidden="true">SKILLSWAP<br/>10 CREDITS<br/>PEER HUB</div>
+        <div class="swap-pair">
+          <div class="swap-mini-card">
+            <img src="./assets/covers/react-hooks.jpg" alt="Learn Coding" />
+            <div class="swap-mini-overlay">
+              <span class="swap-mini-tag" style="color:#d4ff00;">Learn</span>
+              <span class="swap-mini-name">React &amp; Python</span>
+            </div>
+          </div>
+          <div class="swap-arrow-badge" aria-hidden="true">⇄</div>
+          <div class="swap-mini-card">
+            <img src="./assets/covers/figma-design.jpg" alt="Teach Design" />
+            <div class="swap-mini-overlay">
+              <span class="swap-mini-tag" style="color:#38bdf8;">Teach</span>
+              <span class="swap-mini-name">Figma &amp; Guitar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PROGRAMMING</span><span>•</span>
+        <span>FIGMA &amp; DESIGN</span><span>•</span>
+        <span>SPANISH</span><span>•</span>
+        <span>ACOUSTIC GUITAR</span><span>•</span>
+        <span>CALCULUS &amp; BAYES</span><span>•</span>
+        <span>10 STARTING CREDITS</span><span>•</span>
+        <span>2-HOUR CANCEL RULE</span><span>•</span>
+        <span>PROGRAMMING</span><span>•</span>
+        <span>FIGMA &amp; DESIGN</span><span>•</span>
+        <span>SPANISH</span><span>•</span>
+        <span>ACOUSTIC GUITAR</span><span>•</span>
+        <span>CALCULUS &amp; BAYES</span><span>•</span>
+        <span>10 STARTING CREDITS</span><span>•</span>
+        <span>2-HOUR CANCEL RULE</span>
+      </div>
+    </div>
+  `;
+
   const overviewHtml = `
+    ${heroBannerHtml}
     <div class="section-header" style="margin-bottom:12px;">
       <div>
-        <h2 class="section-title" style="font-size:1.7rem;">Overview &amp; Skill Marketplace</h2>
+        <h2 class="section-title" style="font-size:1.5rem;">Overview &amp; Skill Marketplace</h2>
         <p class="section-subtitle">Teach one hour, learn one hour — every time credit accounted for.</p>
       </div>
       <span class="pill pill-primary">Showing ${filtered.length} of ${state.offers.length} offers</span>
@@ -516,8 +576,45 @@ function renderMarketplace(root) {
             <p><strong>No skill offers match your search or filters.</strong></p>
             <button type="button" id="clear-filters-btn" class="btn btn-outline btn-sm">Clear Filters</button>
           </div>`
-        : `<div class="offers-grid">${filtered.map((o) => renderOfferCard(o, now)).join('')}</div>`
+        : `<div class="offers-grid">${filtered.map((o, idx) => renderOfferCard(o, now, idx)).join('')}</div>`
     }
+
+    <section class="faq-section" aria-label="Platform Rules and FAQs">
+      <div>
+        <h2 class="section-title" style="font-size:1.7rem;">FAQs &amp; Rules</h2>
+        <p class="section-subtitle">How SkillSwap keeps every booking fair and every time credit reconciled.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-trigger">
+            <span>How do starting credits &amp; the ledger work?</span>
+            <span class="faq-chevron">⌄</span>
+          </button>
+          <div class="faq-panel">Every member starts with <strong>10 credits</strong>. Every booking, refund, and mentor earning is recorded in the Credit Wallet ledger so <code>10 + sum(ledger)</code> always equals your live balance.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span>What are the 5 booking validations?</span>
+            <span class="faq-chevron">⌄</span>
+          </button>
+          <div class="faq-panel">SkillSwap blocks a booking if: (1) you lack enough credits, (2) the slot is already taken or in the past, (3) you already have 3 active bookings, (4) the slot overlaps another active booking, or (5) it is your own offer.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span>How does the 2-hour cancellation refund work?</span>
+            <span class="faq-chevron">⌄</span>
+          </button>
+          <div class="faq-panel">Cancelling a <strong>Booked</strong> session at least 2 hours before start gives a <strong>100% full refund</strong>. Cancelling less than 2 hours before start gives a <strong>50% refund (rounded down)</strong>, and immediately frees the slot for others.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span>When do mentors receive credits?</span>
+            <span class="faq-chevron">⌄</span>
+          </button>
+          <div class="faq-panel">Credits are deducted from the learner on booking, but only reach the mentor once the mentor marks the session <strong>Completed</strong> in the Mentor Desk after its scheduled start time.</div>
+        </div>
+      </div>
+    </section>
   `;
 
   document.getElementById('search-input').addEventListener('input', (e) => {
@@ -563,6 +660,28 @@ function renderMarketplace(root) {
     btn.addEventListener('click', () => {
       filters.category = btn.dataset.quickCat;
       renderMarketplace(root);
+    });
+  });
+
+  const exploreBtn = document.getElementById('hero-explore-btn');
+  if (exploreBtn) {
+    exploreBtn.addEventListener('click', () => {
+      document.getElementById('search-input')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('search-input')?.focus();
+    });
+  }
+
+  const mentorCtaBtn = document.getElementById('hero-mentor-btn');
+  if (mentorCtaBtn) {
+    mentorCtaBtn.addEventListener('click', () => {
+      activeTab = 'mentor';
+      renderApp(true);
+    });
+  }
+
+  root.querySelectorAll('.faq-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btn.closest('.faq-item').classList.toggle('open');
     });
   });
 }

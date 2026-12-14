@@ -74,20 +74,20 @@ export function loadPrefs() {
       return {
         currentMemberId: 'MEM-1',
         rollNumber: DEFAULT_ROLL_NUMBER,
-        theme: 'light',
+        theme: 'dark',
       };
     }
     const parsed = JSON.parse(raw);
     return {
       currentMemberId: parsed.currentMemberId || 'MEM-1',
       rollNumber: DEFAULT_ROLL_NUMBER,
-      theme: parsed.theme === 'dark' ? 'dark' : 'light',
+      theme: parsed.theme === 'light' ? 'light' : 'dark',
     };
   } catch {
     return {
       currentMemberId: 'MEM-1',
       rollNumber: DEFAULT_ROLL_NUMBER,
-      theme: 'light',
+      theme: 'dark',
     };
   }
 }
